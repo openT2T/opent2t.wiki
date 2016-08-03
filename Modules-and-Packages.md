@@ -106,7 +106,7 @@ var ExampleInterface = require("@opent2t/onboarding-example/ExampleInterface");
 var ExampleTranslator = require("@opent2t/onboarding-example/ExampleTranslator");
 ```
 
-The use of separate modules (.js files), as opposed to multiple exports from an index module, allows only specifically required components to be loaded.
+The use of separate modules, as opposed to multiple exports from a single package-level index module, allows only specifically required components to be loaded.
 
 ## Interface modules
 An interface module is a Node.js module that exports an OpenT2T `DeviceInterface` object. The `DeviceInterface` class is the runtime representation of a grouping of properties and/or methods supported by a translator. A translator may implement multiple interfaces, which may be referenced from multiple packages.
