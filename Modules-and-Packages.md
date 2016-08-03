@@ -99,7 +99,7 @@ The core of the design depends on having metadata about OpenT2T modules in a pac
 }
 ````
 
-Based on that metadata, the example package must also include top-level files named ExampleInterface.js and ExampleTranslator.js. Once installed, those modules can then be loaded elsewhere by passing the package name and module name to the require() function:
+Based on that metadata, the example package must also include top-level files named ExampleInterface.js and ExampleTranslator.js. Or instead of one JavaScript file for a module, there may be a directory with many files including an [index.js](https://nodejs.org/api/modules.html#modules_folders_as_modules). Once installed, those modules can then be loaded elsewhere by passing the package name and module name to the require() function:
 
 ```javascript
 var ExampleInterface = require("@opent2t/onboarding-example/ExampleInterface");
