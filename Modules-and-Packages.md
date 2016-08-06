@@ -28,6 +28,7 @@ Interfaces may reference (include/extend) other interfaces from other packages. 
 Apps and services need to be able to identify, index, and search packaged modules without downloading the packages.
 
 # Design
+The design allows multiple modules of any type to be packaged into an NPM package. OpenT2T leverages standard NPM package dependencies to manage dependencies between packages. Additionally, OpenT2T code can inspect extended package metadata to find out basic information about the OpenT2T modules in the package and their relationships.
 
 ## Package metadata
 The core of the design depends on having metadata about OpenT2T modules in a package, using an extension within the standard NPM package.json. (This replaces the separate manifest.xml file in the old design.) The metadata format is best illustrated using a commented example package.json. This example package happens to include one interface module and one translator module (and zero onboarding modules), but any number of modules (>= 0) of each kind are allowed.
@@ -145,7 +146,7 @@ The primary point of this example is the last line, which exports the translator
 Onboarding modules are not designed yet, but they are expected to work very similarly to translator modules, perhaps with a limited set of predefined interfaces.
 
 ## Package information
-The OpenT2T library includes a PackageInfo class, which implements a straightforward deserialization of the "opent2t" node from package.json, along with top-level package identity and version. This class enables basic inspection of the OpenT2T modules in a package without scanning any additional files.
+The OpenT2T library includes a `PackageInfo` class, which implements a straightforward deserialization of the "opent2t" node from package.json, along with top-level package identity and version. This class enables basic inspection of the OpenT2T modules in a package without scanning any additional files.
 
 ## Package sources
-The PackageSource class in the OpenT2T library can read PackageInfo from several local and remote package sources (filesystem, NPM, GitHub) and download remote ones to a local cache. Package sources may also support basic scanning of available packages, however that is not intended to remove the need for a proper indexing service that supports OpenT2T-specific query abilities, which will be developed later.
+The `PackageSource` class in the OpenT2T library can read `PackageInfo` from several local and remote package sources (filesystem, NPM, GitHub) and download remote ones to a local cache. Package sources may also support basic scanning of available packages, however that is not intended to remove the need for a proper indexing service that supports OpenT2T-specific query abilities, which will be developed later.
